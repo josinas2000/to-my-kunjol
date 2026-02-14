@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Comic Sans MS", cursive;
+  }
+
+  body {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ---------- PAGE 1 ---------- */
+  #page1 {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image:
+      url("https://gifsec.com/wp-content/uploads/2022/09/happy-valentine-gif-2.gif"),
+      url("https://i.pinimg.com/originals/65/9c/41/659c41a0b4f7f04f41d4f9b7f1bcb7c4.png");
+    background-size: 1000px, 2000px;
+    background-repeat: repeat;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.9);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 25px pink;
+  }
+
+  h1 {
+    color: #ff3366;
+    margin-bottom: 30px;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  #yesBtn {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #noBtn {
+    background: gray;
+    color: white;
+    position: absolute;
+  }
+
+  /* ---------- PAGE 2 ---------- */
+  #page2 {
+    display: none;
+    height: 100vh;
+    width: 100vw;
+    background: url("https://bestanimations.com/media/valentines-day-gifs/1557303100for-her-happy-valentines-day-gif-roses-animated.gif") center/cover no-repeat;
+    position: relative;
+  }
+
+  .emoji {
+    position: fixed;
+    font-size: 2rem;
+    animation: floatUp 4s linear forwards;
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(100vh);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-10vh);
+      opacity: 0;
+    }
+  }
+  .valentine-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 30px 50px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 20px pink;
+}
+
+.valentine-box span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: letterAnim 0.9s forwards;
+  margin-right: 4px;   /* 👈 space between letters */
+}
+
+@keyframes letterAnim {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.photo-gallery {
+  margin-top: 40px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.photo-gallery img {
+  width: 180px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(255, 182, 193, 0.8);
+  opacity: 0;
+  animation: photoFade 1s forwards;
+}
+
+@keyframes photoFade {
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <div class="card">
+    <h1>Will you be my Valentine Kujaa? 💘</h1>
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 🙃</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2"></div>
+
+<audio id="music"></audio>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const page1 = document.getElementById("page1");
+  const page2 = document.getElementById("page2");
+  const music = document.getElementById("music");
+
+  const songs = [
+    "file:///D:/MAC%20OS/val/music.mp3",
+    "file:///D:/MAC%20OS/val/music.mp3",
+    "file:///D:/MAC%20OS/val/music.mp3",
+  ];
+
+  // NO button escape
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  });
+
+  // YES click
+  yesBtn.addEventListener("click", () => {
+    page1.style.display = "none";
+    page2.style.display = "block";
+	const box = document.createElement("div");
+box.className = "valentine-box";
+
+const text = ["Happy  Valentine  day  kunjaa", "By  your  Icha 💋 😘 😗 😙 😚"," “You’re   not   just   my   girlfriend,   you’re   the   woman   I   want   to   wake   up   next   to    for   the   rest  of   my    life.” "];
+setTimeout(() => {
+  const gallery = document.createElement("div");
+  gallery.className = "photo-gallery";
+
+  const photos = [
+    "file:///D:/MAC%20OS/val/img2.jpg.jpeg",
+    "file:///D:/MAC%20OS/val/img1.jpg.jpeg",
+    
+  ];
+
+  photos.forEach(src => {
+    const img = document.createElement("img");
+    img.src = src;
+    gallery.appendChild(img);
+  });
+
+  page2.appendChild(gallery);
+}, 5000); // photos appear AFTER quote animation
+
+let delay = 0;
+
+text.forEach(line => {
+  const lineDiv = document.createElement("div");
+  [...line].forEach(char => {
+    const span = document.createElement("span");
+    span.textContent = char;
+    span.style.animationDelay = `${delay}s`;
+    delay += 0.08;
+    lineDiv.appendChild(span);
+  });
+  box.appendChild(lineDiv);
+});
+
+page2.appendChild(box);
+
+	
+
+    // Play random music
+    music.src = songs[Math.floor(Math.random() * songs.length)];
+    music.play();
+
+    // Emoji fireworks
+    setInterval(() => {
+      const e = document.createElement("div");
+      e.className = "emoji";
+      e.innerText = ["💖","💋","❤️","🎆","😍"][Math.floor(Math.random() * 5)];
+      e.style.left = Math.random() * 100 + "vw";
+      page2.appendChild(e);
+      setTimeout(() => e.remove(), 4000);
+    }, 200);
+  });
+</script>
+
+</body>
+</html>
